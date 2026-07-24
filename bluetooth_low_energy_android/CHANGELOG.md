@@ -1,3 +1,7 @@
+## 6.2.1+disconnectstatus3
+
+* `connect()` now calls `connectGatt(activity, ...)` instead of `connectGatt(applicationContext, ...)` — the `Activity` is already tracked internally (see `showAppSettings()`). Confirmed live: a hand-rolled native client, identical otherwise, held a stable connection for 6+ minutes against a real device that consistently disconnected within ~9-20s when connected via this plugin's previous `applicationContext`-based `connect()`.
+
 ## 6.2.1+disconnectstatus2
 
 * Add `CentralManager#requestConnectionPriority`, wrapping `BluetoothGatt#requestConnectionPriority` — lets a caller request Android's `CONNECTION_PRIORITY_HIGH` to avoid the stack's automatic interval degradation on an otherwise-idle connection.
