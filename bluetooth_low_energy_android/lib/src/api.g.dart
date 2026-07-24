@@ -137,6 +137,12 @@ enum ConnectionStateArgs {
   disconnecting,
 }
 
+enum ConnectionPriorityArgs {
+  balanced,
+  high,
+  lowPower,
+}
+
 enum GATTCharacteristicPropertyArgs {
   read,
   write,
@@ -916,59 +922,62 @@ class _PigeonCodec extends StandardMessageCodec {
     }    else if (value is ConnectionStateArgs) {
       buffer.putUint8(132);
       writeValue(buffer, value.index);
-    }    else if (value is GATTCharacteristicPropertyArgs) {
+    }    else if (value is ConnectionPriorityArgs) {
       buffer.putUint8(133);
       writeValue(buffer, value.index);
-    }    else if (value is GATTCharacteristicPermissionArgs) {
+    }    else if (value is GATTCharacteristicPropertyArgs) {
       buffer.putUint8(134);
       writeValue(buffer, value.index);
-    }    else if (value is GATTCharacteristicWriteTypeArgs) {
+    }    else if (value is GATTCharacteristicPermissionArgs) {
       buffer.putUint8(135);
       writeValue(buffer, value.index);
-    }    else if (value is GATTStatusArgs) {
+    }    else if (value is GATTCharacteristicWriteTypeArgs) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    }    else if (value is CentralManagerArgs) {
+    }    else if (value is GATTStatusArgs) {
       buffer.putUint8(137);
-      writeValue(buffer, value.encode());
-    }    else if (value is PeripheralManagerArgs) {
+      writeValue(buffer, value.index);
+    }    else if (value is CentralManagerArgs) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
-    }    else if (value is ManufacturerSpecificDataArgs) {
+    }    else if (value is PeripheralManagerArgs) {
       buffer.putUint8(139);
       writeValue(buffer, value.encode());
-    }    else if (value is AdvertisementArgs) {
+    }    else if (value is ManufacturerSpecificDataArgs) {
       buffer.putUint8(140);
       writeValue(buffer, value.encode());
-    }    else if (value is AdvertiseSettingsArgs) {
+    }    else if (value is AdvertisementArgs) {
       buffer.putUint8(141);
       writeValue(buffer, value.encode());
-    }    else if (value is AdvertiseDataArgs) {
+    }    else if (value is AdvertiseSettingsArgs) {
       buffer.putUint8(142);
       writeValue(buffer, value.encode());
-    }    else if (value is CentralArgs) {
+    }    else if (value is AdvertiseDataArgs) {
       buffer.putUint8(143);
       writeValue(buffer, value.encode());
-    }    else if (value is PeripheralArgs) {
+    }    else if (value is CentralArgs) {
       buffer.putUint8(144);
       writeValue(buffer, value.encode());
-    }    else if (value is GATTDescriptorArgs) {
+    }    else if (value is PeripheralArgs) {
       buffer.putUint8(145);
       writeValue(buffer, value.encode());
-    }    else if (value is GATTCharacteristicArgs) {
+    }    else if (value is GATTDescriptorArgs) {
       buffer.putUint8(146);
       writeValue(buffer, value.encode());
-    }    else if (value is GATTServiceArgs) {
+    }    else if (value is GATTCharacteristicArgs) {
       buffer.putUint8(147);
       writeValue(buffer, value.encode());
-    }    else if (value is MutableGATTDescriptorArgs) {
+    }    else if (value is GATTServiceArgs) {
       buffer.putUint8(148);
       writeValue(buffer, value.encode());
-    }    else if (value is MutableGATTCharacteristicArgs) {
+    }    else if (value is MutableGATTDescriptorArgs) {
       buffer.putUint8(149);
       writeValue(buffer, value.encode());
-    }    else if (value is MutableGATTServiceArgs) {
+    }    else if (value is MutableGATTCharacteristicArgs) {
       buffer.putUint8(150);
+      writeValue(buffer, value.encode());
+    }    else if (value is MutableGATTServiceArgs) {
+      buffer.putUint8(151);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -992,43 +1001,46 @@ class _PigeonCodec extends StandardMessageCodec {
         return value == null ? null : ConnectionStateArgs.values[value];
       case 133:
         final value = readValue(buffer) as int?;
-        return value == null ? null : GATTCharacteristicPropertyArgs.values[value];
+        return value == null ? null : ConnectionPriorityArgs.values[value];
       case 134:
         final value = readValue(buffer) as int?;
-        return value == null ? null : GATTCharacteristicPermissionArgs.values[value];
+        return value == null ? null : GATTCharacteristicPropertyArgs.values[value];
       case 135:
         final value = readValue(buffer) as int?;
-        return value == null ? null : GATTCharacteristicWriteTypeArgs.values[value];
+        return value == null ? null : GATTCharacteristicPermissionArgs.values[value];
       case 136:
         final value = readValue(buffer) as int?;
-        return value == null ? null : GATTStatusArgs.values[value];
+        return value == null ? null : GATTCharacteristicWriteTypeArgs.values[value];
       case 137:
-        return CentralManagerArgs.decode(readValue(buffer)!);
+        final value = readValue(buffer) as int?;
+        return value == null ? null : GATTStatusArgs.values[value];
       case 138:
-        return PeripheralManagerArgs.decode(readValue(buffer)!);
+        return CentralManagerArgs.decode(readValue(buffer)!);
       case 139:
-        return ManufacturerSpecificDataArgs.decode(readValue(buffer)!);
+        return PeripheralManagerArgs.decode(readValue(buffer)!);
       case 140:
-        return AdvertisementArgs.decode(readValue(buffer)!);
+        return ManufacturerSpecificDataArgs.decode(readValue(buffer)!);
       case 141:
-        return AdvertiseSettingsArgs.decode(readValue(buffer)!);
+        return AdvertisementArgs.decode(readValue(buffer)!);
       case 142:
-        return AdvertiseDataArgs.decode(readValue(buffer)!);
+        return AdvertiseSettingsArgs.decode(readValue(buffer)!);
       case 143:
-        return CentralArgs.decode(readValue(buffer)!);
+        return AdvertiseDataArgs.decode(readValue(buffer)!);
       case 144:
-        return PeripheralArgs.decode(readValue(buffer)!);
+        return CentralArgs.decode(readValue(buffer)!);
       case 145:
-        return GATTDescriptorArgs.decode(readValue(buffer)!);
+        return PeripheralArgs.decode(readValue(buffer)!);
       case 146:
-        return GATTCharacteristicArgs.decode(readValue(buffer)!);
+        return GATTDescriptorArgs.decode(readValue(buffer)!);
       case 147:
-        return GATTServiceArgs.decode(readValue(buffer)!);
+        return GATTCharacteristicArgs.decode(readValue(buffer)!);
       case 148:
-        return MutableGATTDescriptorArgs.decode(readValue(buffer)!);
+        return GATTServiceArgs.decode(readValue(buffer)!);
       case 149:
-        return MutableGATTCharacteristicArgs.decode(readValue(buffer)!);
+        return MutableGATTDescriptorArgs.decode(readValue(buffer)!);
       case 150:
+        return MutableGATTCharacteristicArgs.decode(readValue(buffer)!);
+      case 151:
         return MutableGATTServiceArgs.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1253,7 +1265,7 @@ class CentralManagerHostApi {
     return pigeonVar_replyValue! as int;
   }
 
-  Future<void> requestConnectionPriority(String addressArgs, int priorityArgs) async {
+  Future<void> requestConnectionPriority(String addressArgs, ConnectionPriorityArgs priorityArgs) async {
     final pigeonVar_channelName = 'dev.flutter.pigeon.bluetooth_low_energy_android.CentralManagerHostApi.requestConnectionPriority$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
