@@ -193,15 +193,7 @@ class CentralManagerImpl(context: Context, binaryMessenger: BinaryMessenger) : B
             val autoConnect = false
             val transport = BluetoothDevice.TRANSPORT_LE
             // Add to bluetoothGATTs cache.
-            // Confirmed live (2026-07-24): a hand-rolled native BluetoothGatt
-            // client, doing the identical connect/discover/subscribe/keep-alive
-            // sequence but calling connectGatt(activity, ...) instead of
-            // connectGatt(applicationContext, ...), held a stable connection
-            // for 6+ minutes against a real device this plugin's own
-            // applicationContext-based connect() reliably disconnected within
-            // ~9-20s. The Activity is already tracked by this base class (see
-            // `activity` below, already used by showAppSettings()).
-            mGATTs[addressArgs] = device.connectGatt(activity, autoConnect, mBluetoothGattCallback, transport)
+            mGATTs[addressArgs] = device.connectGatt(context, autoConnect, mBluetoothGattCallback, transport)
             mConnectCallbacks[addressArgs] = callback
         } catch (e: Throwable) {
             callback(Result.failure(e))

@@ -1,6 +1,6 @@
-## 6.2.1+disconnectstatus3
+## 6.2.1+disconnectstatus4
 
-* `connect()` now calls `connectGatt(activity, ...)` instead of `connectGatt(applicationContext, ...)` — the `Activity` is already tracked internally (see `showAppSettings()`). Confirmed live: a hand-rolled native client, identical otherwise, held a stable connection for 6+ minutes against a real device that consistently disconnected within ~9-20s when connected via this plugin's previous `applicationContext`-based `connect()`.
+* Revert `connect()`'s switch to `connectGatt(activity, ...)` — confirmed live it was insufficient alone to fix the connection instability it was meant to address (the real cause was elsewhere, a sensor-side GATT write in the calling app), and its own benefit was never independently confirmed. Back to `connectGatt(applicationContext, ...)`.
 
 ## 6.2.1+disconnectstatus2
 
