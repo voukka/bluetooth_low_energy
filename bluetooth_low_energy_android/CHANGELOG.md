@@ -1,3 +1,7 @@
+## 6.2.1+disconnectstatus2
+
+* Add `CentralManager#requestConnectionPriority`, wrapping `BluetoothGatt#requestConnectionPriority` — lets a caller request Android's `CONNECTION_PRIORITY_HIGH` to avoid the stack's automatic interval degradation on an otherwise-idle connection.
+
 ## 6.2.1+disconnectstatus1
 
 * Forward the real GATT `status` from `BluetoothGattCallback#onConnectionStateChange` into `CentralManagerFlutterApi#onConnectionStateChanged`, instead of dropping it.

@@ -1,3 +1,7 @@
+## 6.2.1+disconnectstatus2
+
+* Add `CentralManager#requestConnectionPriority(Peripheral, {required int priority})` — Android-only, throws `UnsupportedError` on other platforms (mirrors `requestMTU`).
+
 ## 6.2.1+disconnectstatus1
 
 * Add `status` to `PeripheralConnectionStateChangedEventArgs`, exposing the platform-native disconnect status/error code.
